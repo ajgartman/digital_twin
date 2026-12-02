@@ -6,6 +6,8 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.models.database.orm_models import ProcessMeasurement, HealthyVibrationFeatures, \
     HealthyElectricFeatures, HealthySetpointBaseline
 
+# Attention!
+# THIS PART OF THE CODE IS NO LONGER IN USE - TO BE DELETED! 1/12/2026 AJ
 
 def get_baseline_data(run_id:str):
 
@@ -116,8 +118,7 @@ def save_setpoint_baseline(speed_sp: int,healthy_run_data:dict):
 
     setpoint_baseline = pd.concat(
         [vibration_df, electric_df],
-        ignore_index=True
-    )
+        ignore_index=True)
 
     with SessionLocal() as session:
         try:
@@ -140,6 +141,7 @@ def save_setpoint_baseline(speed_sp: int,healthy_run_data:dict):
         except SQLAlchemyError as error:
             print(error)
             session.rollback()
+
 
 def healthy_setpoint_duplicate_check(speed_sp:int):
 

@@ -5,9 +5,9 @@ from app.ingestion.validation import validate_dataframe
 from app.ingestion.metadata_parser import parser
 from app.processing.feature_extraction_pipeline import extract_features_dataframe
 from app.core.config import Config
-from app.database.repository import get_process_measurement, check_existing_data, save_processed_data
+from app.repositories.repository import get_process_measurement, check_existing_data, save_processed_data
 
-# Processing pipeline.
+# Processing single csv
 def process_csv(path:str) -> pd.DataFrame | None:
 
     #. Parse the data
@@ -65,7 +65,7 @@ def process_folder(folder_path:str) -> pd.DataFrame:
         combined = pd.concat(feature_folder,ignore_index=True)
         return combined
 
-
+# Pipeline
 def pipeline(file_path:str,target_folders:list[str]) -> pd.DataFrame:
 
     data_combined = []

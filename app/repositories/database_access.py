@@ -61,8 +61,7 @@ def get_observed_data(run_id: str,speed_sp:int) -> tuple[pd.DataFrame, pd.DataFr
                 # A run may have no rows for one sensor modality. Preserve a
                 # clear unavailable result instead of failing on groupby.
                 if dataframe.empty:
-                    dataframe_dict[measurement_type] = pd.DataFrame(
-                        columns=["channel", "feature", "mean", "std", "min", "max"])
+                    dataframe_dict[measurement_type] = pd.DataFrame(columns=["channel", "feature", "mean", "std", "min", "max"])
                     continue
 
                 # Grouping dataframe by channel - selecting 4 channels - applying aggregate functions to each one of them

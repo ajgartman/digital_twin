@@ -125,7 +125,8 @@ class ReplayController:
         # Running the classifier function
         # If we have fault injected, we are using fault_id, if not, it defaults to just run_id
         run_id = self.session.fault_id if self.session.fault_id else self.session.run_id
-        self.session.fault_classification_data = classify_run(run_id)
+        speed_sp = self.session.speed
+        self.session.fault_classification_data = classify_run(run_id,speed_sp)
         self.classification_completed_bool = True
 
     # Might add function to summarise it nicely...

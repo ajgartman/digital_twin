@@ -1,13 +1,10 @@
 """Train and evaluate sensor-specific pump fault classifiers.
 
-This prototype consumes the supplied, already-extracted feature CSVs. It first
-averages windows within each experimental run and sensor channel, then evaluates
-one sample per run with leave-one-run-out cross-validation. Run and condition
-metadata are used only for grouping and labels, never as model features.
+This prototype loads already-extracted features from the SQLAlchemy ORM models.
+It first averages windows within each experimental run and sensor channel, then
+evaluates one sample per run with leave-one-run-out cross-validation. Run and
+condition metadata are used only for grouping and labels, never as model features.
 
-Examples:
-    python train_fault_classifier.py --data-dir . --output-dir models
-    python train_fault_classifier.py --sensor electric --data-dir .
 """
 
 from __future__ import annotations
@@ -28,10 +25,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-DATASETS = {
-    "electric": "electric_measurements_202611051141.csv",
-    "vibration": "vibration_measurements_202611051142.csv",
-}
+SENSORS = ("electric", "vibration")
 FEATURES = ("mean", "rms", "std", "peak")
 MODEL_VERSION = "0.1.0-prototype"
 
@@ -41,33 +35,62 @@ class DatasetError(ValueError):
 
 
 def load_run_features(
-    data_dir: Path,
     sensor: str,
-    process: pd.DataFrame | None = None,
+    process_rows: list[Any] | None = None,
+    measurement_rows: list[Any] | None = None,
 ) -> tuple[pd.DataFrame, pd.Series, pd.Series, dict[str, Any]]:
-    """Return one feature row per run, with channel-specific aggregated inputs."""
-    if sensor not in DATASETS:
-        raise DatasetError(f"Unsupported sensor {sensor!r}; choose {', '.join(DATASETS)}")
-    process_path = data_dir / "process_measurements_202611051142.csv"
-    sensor_path = data_dir / DATASETS[sensor]
-    if process is None:
-        process = pd.read_csv(process_path)
-    measurements = pd.read_csv(sensor_path)
-    required_process = {"id", "run_id", "condition_desc"}
-    required_measurements = {"process_measurement_id", "channel", *FEATURES}
-    if absent := required_process - set(process.columns):
-        raise DatasetError(f"Process dataset missing columns: {sorted(absent)}")
-    if absent := required_measurements - set(measurements.columns):
-        raise DatasetError(f"{sensor} dataset missing columns: {sorted(absent)}")
+    """Return one feature row per run from ORM objects, with channel aggregation.
+
+    Supplying row lists is useful for callers that already manage their own
+    database session. When omitted, the function expects the application to
+    expose ``app.database.SessionLocal`` and its models in ``app.models``.
+    """
+    if sensor not in SENSORS:
+        raise DatasetError(f"Unsupported sensor {sensor!r}; choose {', '.join(SENSORS)}")
+    if process_rows is None or measurement_rows is None:
+        try:
+            from app.database.connection import SessionLocal
+            from app.models.database.orm_models import ElectricMeasurement, VibrationMeasurement, ProcessMeasurement
+        except ImportError as exc:
+            raise DatasetError(
+                "Could not import app.database.SessionLocal and ORM models from app directory "
+                "Wire these imports to your backend package, or pass ORM rows to "
+                "load_run_features().") from exc
+
+        measurement_model = {
+            "electric": ElectricMeasurement,
+            "vibration": VibrationMeasurement,
+        }[sensor]
+        with SessionLocal() as session:
+            process_rows = session.query(ProcessMeasurement).all()
+            measurement_rows = session.query(measurement_model).all()
+
+    process_rows = list(process_rows)
+    measurement_rows = list(measurement_rows)
+    process = pd.DataFrame(
+        [
+            {"id": row.id, "run_id": row.run_id, "condition_desc": row.condition_desc}
+            for row in process_rows
+        ],
+        columns=["id", "run_id", "condition_desc"],
+    )
+    measurements = pd.DataFrame(
+        [
+            {
+                "process_measurement_id": row.process_measurement_id,
+                "channel": row.channel,
+                **{feature: getattr(row, feature) for feature in FEATURES},
+            }
+            for row in measurement_rows
+        ],
+        columns=["process_measurement_id", "channel", *FEATURES],
+    )
     if process["id"].duplicated().any() or process["run_id"].duplicated().any():
         raise DatasetError("Process IDs and run IDs must be unique")
     if measurements[list(FEATURES)].isna().any().any():
         raise DatasetError(f"{sensor} features contain missing values")
 
     metadata = process[["id", "run_id", "condition_desc"]].copy()
-    metadata["id"] = pd.to_numeric(metadata["id"], errors="raise")
-    measurements["process_measurement_id"] = pd.to_numeric(
-        measurements["process_measurement_id"], errors="raise")
     orphan_ids = set(measurements["process_measurement_id"]) - set(metadata["id"])
     if orphan_ids:
         raise DatasetError(f"{sensor} rows reference unknown process IDs: {sorted(orphan_ids)}")
@@ -93,7 +116,7 @@ def load_run_features(
     groups = joined["run_id"].astype(str)
     summary = {
         "sensor": sensor,
-        "source_file": sensor_path.name,
+        "source": "database",
         "source_measurement_rows": int(len(measurements)),
         "aggregated_run_samples": int(len(joined)),
         "feature_count": int(len(feature_columns)),
@@ -153,8 +176,8 @@ def evaluate_model(model: Any, X: pd.DataFrame, y: pd.Series, groups: pd.Series)
     }
 
 
-def train_sensor(data_dir: Path, sensor: str, output_dir: Path | None) -> dict[str, Any]:
-    X, y, groups, data_summary = load_run_features(data_dir, sensor)
+def train_sensor(sensor: str, output_dir: Path | None) -> dict[str, Any]:
+    X, y, groups, data_summary = load_run_features(sensor)
     if y.nunique() < 2:
         raise DatasetError(f"{sensor} has fewer than two classes")
     if y.groupby(groups).nunique().gt(1).any():
@@ -200,14 +223,13 @@ def train_sensor(data_dir: Path, sensor: str, output_dir: Path | None) -> dict[s
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=Path.cwd())
     parser.add_argument("--output-dir", type=Path, default=Path("models"))
-    parser.add_argument("--sensor", choices=[*DATASETS, "both"], default="both")
+    parser.add_argument("--sensor", choices=[*SENSORS, "both"], default="both")
     args = parser.parse_args()
-    sensors = list(DATASETS) if args.sensor == "both" else [args.sensor]
+    sensors = list(SENSORS) if args.sensor == "both" else [args.sensor]
     outputs = {}
     for sensor in sensors:
-        outputs[sensor] = train_sensor(args.data_dir, sensor, args.output_dir)
+        outputs[sensor] = train_sensor(sensor, args.output_dir)
     report_path = args.output_dir / "evaluation_report.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(outputs, indent=2), encoding="utf-8")

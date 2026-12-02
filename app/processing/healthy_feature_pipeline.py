@@ -50,8 +50,7 @@ def process_single_run(measurement_type,process_run_id:str):
                     mean = row.mean,
                     std = row.std,
                     feature_max = row.max,
-                    feature_min = row.min
-                )
+                    feature_min = row.min)
 
                 session.add(baseline)
             try:
@@ -76,7 +75,6 @@ def process_single_run(measurement_type,process_run_id:str):
             try:
                 session.commit()
                 print("Data commited successfully!")
-
             except SQLAlchemyError as error:
                 print(error)
                 session.rollback()
@@ -88,12 +86,10 @@ def process_validation(measurement_type,measurement_id) -> bool:
         measurement_entity = HealthyElectricFeatures
     else:
         measurement_entity = HealthyVibrationFeatures
-
     with SessionLocal() as session:
         # Obtaining process measurement id
         process_id = select(ProcessMeasurement.id).where(ProcessMeasurement.run_id == measurement_id)
         process_id = session.scalar(process_id)
-
         existing_data = select(measurement_entity).where(measurement_entity.process_measurement_id == process_id)
         existing_data = session.scalars(existing_data).first()
 
@@ -104,7 +100,6 @@ def process_validation(measurement_type,measurement_id) -> bool:
 def healthy_feature_pipeline(measurement_ids:list[str]):
 
     measurement_types = ["electric","vibration"]
-
     # Loading the data to the db...
     for measurement_type in measurement_types:
         for measurement_run_id in measurement_ids:
@@ -115,4 +110,3 @@ def healthy_feature_pipeline(measurement_ids:list[str]):
                 print("Validation successful!")
             process_single_run(measurement_type,measurement_run_id)
             print("Measurement run processed!")
-

@@ -2,7 +2,7 @@ import asyncio
 from fastapi import APIRouter, HTTPException, Depends
 from app.services.replay_service import ReplayController, get_replay, active_replays, start_replay, remove_replay
 from app.services.validation_service import validate_run_func
-from app.api.schemas.validation import ValidationResponse
+from app.api.schemas.validation import ValidationResponse, ControllerResponse
 from app.models.validation.exceptions import MeasurementNotFoundError, InvalidRunIdError
 
 router = APIRouter()
@@ -48,26 +48,30 @@ def replay(run_id:str,service = Depends(get_replay_controller)):
         raise HTTPException(status_code=404, detail=str(v))
 
 
-@router.post("/api/replay/{run_id}/start")
+@router.post("/api/replay/{run_id}/start",response_model=ControllerResponse)
 async def start_replay_endpoint(run_id: str):
-    existing_run:ReplayController = active_replays.get(run_id,None)
-    if existing_run:
-        print("Run id already present in the dictionary!")
-        # Checking run status
-        if existing_run.status == "running":
-            return {"message":"Run already active!"}
+    try:
+        existing_run:ReplayController = active_replays.get(run_id,None)
+        if existing_run:
+            print("Run id already present in the dictionary!")
+            # Checking run status
+            if existing_run.status == "running":
+                print("Run already active!")
+                return existing_run.get_state()
+            else:
+                # If it is already there and not running.
+                # Setting the state to 'run' and creating new background task.
+                existing_run.start()
+                asyncio.create_task(existing_run.run_replay())
+                return existing_run.get_state()
         else:
-            # If it is already there and not running.
-            # Setting the state to 'run' and creating new background task.
-            existing_run.start()
-            asyncio.create_task(existing_run.run_replay())
-            return {"message":existing_run.get_state()}
-    else:
-        controller = start_replay(run_id)
-        # Scheduling task - important!
-        asyncio.create_task(controller.run_replay())
-        print("Current controllers:",active_replays)
-        return controller.get_state()
+            controller = start_replay(run_id)
+            # Scheduling task - important!
+            asyncio.create_task(controller.run_replay())
+            print("Current controllers:",active_replays)
+            return controller.get_state()
+    except ValueError as v:
+        raise HTTPException(status_code=404, detail=str(v))
 
 
 @router.post("/api/replay/{run_id}/pause")

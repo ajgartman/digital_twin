@@ -5,10 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2848289a-7714-45aa-82cd-182d67304792" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/app/models/classification/training_script/train_fault_classifier_v2.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/repositories/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/models/validation/validation_logic.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/validation/validation_logic.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/routes/main_functions.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/routes/main_functions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/schemas/validation.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/schemas/validation.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/database/repository.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/repositories/repository.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/classification/classifier_models/electric_fault_classifier.joblib" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/classification/classifier_models/vibration_fault_classifier.joblib" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/classification/classify_run.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/classification/classify_run.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/classification/training_script/train_fault_classifier.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/classification/training_script/train_fault_classifier_old.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/processing/healthy_feature_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/processing/healthy_feature_pipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/processing/healthy_setpoint_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/processing/healthy_setpoint_pipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/processing/raw_data_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/processing/raw_data_pipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/repositories/database_access.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/repositories/database_access.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/services/replay_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/replay_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/validation_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/validation_service.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,61 +51,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000006835124295" />
-      <entry key="MS500" value="1.1214166112612831" />
-      <entry key="S2" value="2.485368561977567" />
-      <entry key="S5" value="4.074619712335144" />
-      <entry key="S10" value="5.7153938560732485" />
-      <entry key="S30" value="12.395870169402935" />
-      <entry key="S60" value="18.59337580216665" />
-      <entry key="M2" value="24.110959219765714" />
-      <entry key="M5" value="30.849170044639866" />
-      <entry key="M10" value="39.02835280314027" />
-      <entry key="M15" value="45.925636698687015" />
-      <entry key="M30" value="63.64311526654513" />
-      <entry key="H1" value="100.18619648508536" />
-      <entry key="H2" value="156.44786024627095" />
-      <entry key="H4" value="212.62410967886234" />
-      <entry key="D1" value="288.2406745766606" />
-      <entry key="W1" value="305.06234987002557" />
+      <entry key="MS100" value="3.0394756140986735E-14" />
+      <entry key="MS500" value="0.003448157874334716" />
+      <entry key="S2" value="0.5480745990820979" />
+      <entry key="S5" value="2.5305405503908593" />
+      <entry key="S10" value="4.992030967793851" />
+      <entry key="S30" value="8.39960013562367" />
+      <entry key="S60" value="9.794229720017988" />
+      <entry key="M2" value="10.730610515038764" />
+      <entry key="M5" value="11.480114575807256" />
+      <entry key="M10" value="13.217591928254368" />
+      <entry key="M15" value="16.83997770127546" />
+      <entry key="M30" value="29.170302523464624" />
+      <entry key="H1" value="50.56081815308555" />
+      <entry key="H2" value="97.46789038866463" />
+      <entry key="H4" value="174.9364560964197" />
+      <entry key="D1" value="336.3415722183373" />
+      <entry key="W1" value="381.71398183709897" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.1059295239886617E-205" />
-      <entry key="MS500" value="1.0203949006834235E-41" />
-      <entry key="S2" value="6.132828055204364E-11" />
-      <entry key="S5" value="1.0930071368807568E-4" />
-      <entry key="S10" value="0.014371971333525838" />
-      <entry key="S30" value="0.3833878578996575" />
-      <entry key="S60" value="0.8750245551862279" />
-      <entry key="M2" value="1.3329822775423124" />
-      <entry key="M5" value="1.9499895019066664" />
-      <entry key="M10" value="2.931129931659528" />
-      <entry key="M15" value="3.793777033008182" />
-      <entry key="M30" value="5.837702336568738" />
-      <entry key="H1" value="9.753871285128563" />
-      <entry key="H2" value="16.02818955064045" />
-      <entry key="H4" value="22.558965873800908" />
-      <entry key="D1" value="31.60340193302534" />
-      <entry key="W1" value="33.64298446202563" />
+      <entry key="MS100" value="1.0000000000000002" />
+      <entry key="MS500" value="1.0007598488052298" />
+      <entry key="S2" value="1.166028175808842" />
+      <entry key="S5" value="1.487610128960909" />
+      <entry key="S10" value="1.6982908627219098" />
+      <entry key="S30" value="1.8871807700271064" />
+      <entry key="S60" value="1.9419027391546901" />
+      <entry key="M2" value="1.9705168092623795" />
+      <entry key="M5" value="1.9930418620567336" />
+      <entry key="M10" value="2.203221142562078" />
+      <entry key="M15" value="2.7277524842897463" />
+      <entry key="M30" value="4.585493694516995" />
+      <entry key="H1" value="7.422867049326099" />
+      <entry key="H2" value="12.619094659788129" />
+      <entry key="H4" value="21.02521014711191" />
+      <entry key="D1" value="38.94531356830949" />
+      <entry key="W1" value="44.062484761143565" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9460641130609472" />
-      <entry key="MS500" value="1.1089830701202323" />
-      <entry key="S2" value="2.4780654887096936" />
-      <entry key="S5" value="4.0694502176262475" />
-      <entry key="S10" value="5.718428638545468" />
-      <entry key="S30" value="12.73541188903027" />
-      <entry key="S60" value="19.424250569579215" />
-      <entry key="M2" value="25.412234695308083" />
-      <entry key="M5" value="32.78172639975194" />
-      <entry key="M10" value="41.94687168029781" />
-      <entry key="M15" value="49.708604702554204" />
-      <entry key="M30" value="69.47220484945657" />
-      <entry key="H1" value="109.9321433586652" />
-      <entry key="H2" value="172.46898450014118" />
-      <entry key="H4" value="235.17787677091175" />
-      <entry key="D1" value="319.84281728107703" />
-      <entry key="W1" value="338.70514164897975" />
+      <entry key="MS100" value="0.008200911590820837" />
+      <entry key="MS500" value="0.38556315113409995" />
+      <entry key="S2" value="1.4152058863749784" />
+      <entry key="S5" value="3.735584691195315" />
+      <entry key="S10" value="6.4372934959949415" />
+      <entry key="S30" value="10.14887133606358" />
+      <entry key="S60" value="11.657201370772464" />
+      <entry key="M2" value="12.658824447465495" />
+      <entry key="M5" value="13.455458484517358" />
+      <entry key="M10" value="15.410953895030344" />
+      <entry key="M15" value="19.55964615456476" />
+      <entry key="M30" value="33.74911253298051" />
+      <entry key="H1" value="57.97821108818421" />
+      <entry key="H2" value="110.08201036935633" />
+      <entry key="H4" value="195.95721483362323" />
+      <entry key="D1" value="375.28541393071123" />
+      <entry key="W1" value="425.7762259889547" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -128,6 +140,7 @@
     &quot;Python.run_validation.executor&quot;: &quot;Run&quot;,
     &quot;Python.run_validation_v2.executor&quot;: &quot;Run&quot;,
     &quot;Python.train_classifiers.executor&quot;: &quot;Run&quot;,
+    &quot;Python.train_fault_classifier_v2.executor&quot;: &quot;Run&quot;,
     &quot;Python.validation.executor&quot;: &quot;Run&quot;,
     &quot;Python.validation_1 (1).executor&quot;: &quot;Run&quot;,
     &quot;Python.validation_2.executor&quot;: &quot;Run&quot;,
@@ -166,13 +179,14 @@
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\classification" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\repositories" />
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\classification\classifier_models" />
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\classification" />
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\validation\ml" />
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\validation" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.main">
+  <component name="RunManager" selected="Python.train_fault_classifier_v2">
     <configuration name="classify_run" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="python_backend" />
       <option name="ENV_FILES" value="" />
@@ -248,7 +262,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="process_performance_model" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="train_fault_classifier" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="python_backend" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -257,14 +271,39 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/models/performance" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/models/classification/training_script" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="DEBUG_JUST_MY_CODE" value="false" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/models/performance/process_performance_model.py" />
+      <option name="SCRIPT_NAME" value="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\classification\training_script\train_fault_classifier.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="train_fault_classifier_v2" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="python_backend" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/models/classification/training_script" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/models/classification/training_script/train_fault_classifier_v2.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -300,11 +339,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.train_fault_classifier_v2" />
         <item itemvalue="Python.main" />
+        <item itemvalue="Python.train_fault_classifier_v2" />
         <item itemvalue="Python.validation_service" />
         <item itemvalue="Python.classify_run" />
-        <item itemvalue="Python.drafts" />
-        <item itemvalue="Python.process_performance_model" />
       </list>
     </recent_temporary>
   </component>
@@ -369,7 +408,22 @@
       <workItem from="1794567570618" duration="3696000" />
       <workItem from="1794842602158" duration="1525000" />
       <workItem from="1794897888540" duration="4276000" />
-      <workItem from="1794909307929" duration="5129000" />
+      <workItem from="1794909307929" duration="9267000" />
+      <workItem from="1794994685452" duration="11514000" />
+      <workItem from="1795078980561" duration="14013000" />
+      <workItem from="1795169138013" duration="4855000" />
+      <workItem from="1795257759690" duration="2390000" />
+      <workItem from="1795347030421" duration="2096000" />
+      <workItem from="1795544701656" duration="2000" />
+      <workItem from="1795547562304" duration="1000" />
+      <workItem from="1795779705053" duration="4837000" />
+      <workItem from="1796071863493" duration="1606000" />
+      <workItem from="1796125891842" duration="5664000" />
+      <workItem from="1796154863348" duration="193000" />
+      <workItem from="1796155066675" duration="2000" />
+      <workItem from="1796155196228" duration="3963000" />
+      <workItem from="1796159532880" duration="14000" />
+      <workItem from="1796217088823" duration="1270000" />
     </task>
     <servers />
   </component>
@@ -390,7 +444,7 @@
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/python_backend$process_performance_model.coverage" NAME="process_performance_model Coverage Results" MODIFIED="1793778013909" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/performance" />
     <SUITE FILE_PATH="coverage/python_backend$replay_service.coverage" NAME="replay_service Coverage Results" MODIFIED="1793265046915" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/services" />
-    <SUITE FILE_PATH="coverage/python_backend$validation_service.coverage" NAME="validation_service Coverage Results" MODIFIED="1793896059189" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/services" />
+    <SUITE FILE_PATH="coverage/python_backend$validation_service.coverage" NAME="validation_service Coverage Results" MODIFIED="1795081317245" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/services" />
     <SUITE FILE_PATH="coverage/python_backend$connection.coverage" NAME="connection Coverage Results" MODIFIED="1791481566173" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/database" />
     <SUITE FILE_PATH="coverage/python_backend$run_validation_v2.coverage" NAME="run_validation_v2 Coverage Results" MODIFIED="1792080188696" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/validation" />
     <SUITE FILE_PATH="coverage/python_backend$validation_test.coverage" NAME="validation_test Coverage Results" MODIFIED="1792059650872" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/code_tests" />
@@ -400,7 +454,8 @@
     <SUITE FILE_PATH="coverage/python_backend$validation_1__1_.coverage" NAME="validation_1 (1) Coverage Results" MODIFIED="1791973650257" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/validation" />
     <SUITE FILE_PATH="coverage/python_backend$query_test__1_.coverage" NAME="query_test (1) Coverage Results" MODIFIED="1792063082640" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/code_tests" />
     <SUITE FILE_PATH="coverage/python_backend$main_functions.coverage" NAME="main_functions Coverage Results" MODIFIED="1793102471730" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/api/routes" />
-    <SUITE FILE_PATH="coverage/python_backend$main.coverage" NAME="main Coverage Results" MODIFIED="1794898621621" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/python_backend$main.coverage" NAME="main Coverage Results" MODIFIED="1796156197652" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/python_backend$train_fault_classifier_v2.coverage" NAME="train_fault_classifier_v2 Coverage Results" MODIFIED="1796157923015" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/classification/training_script" />
     <SUITE FILE_PATH="coverage/python_backend$run_validation.coverage" NAME="run_validation Coverage Results" MODIFIED="1792564753462" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/validation" />
     <SUITE FILE_PATH="coverage/python_backend$prepare_dataset.coverage" NAME="prepare_dataset Coverage Results" MODIFIED="1792064313228" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/ml" />
     <SUITE FILE_PATH="coverage/python_backend$classify_run.coverage" NAME="classify_run Coverage Results" MODIFIED="1793894878384" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/classification" />
