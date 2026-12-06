@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from app.api.routes.main_functions import get_validation_service, get_replay_controller
 from app.main import app
 from app.models.validation.exceptions import MeasurementNotFoundError
-from app.services.replay_service import ReplayController
+from app.services.replay_service import ReplayController, start_replay
 
 client = TestClient(app)
 
@@ -100,13 +100,13 @@ def test_validation_returns_500_error():
     finally:
         app.dependency_overrides.clear()
 
-
 def test_get_controller_state():
 
-    # Fake return function
+    # Fake return function. In order for this function to work, we need to create working controller...
     def fake_return_func(run_id:str):
-        result = ReplayController()
-        return result
+        run_id = "M2_50_healthy_1_0" # Hardcoding test measurement run - Can be changed
+        controller = start_replay(run_id)
+        return controller
 
     # Dependency that returns fake function
     def override_dependency():

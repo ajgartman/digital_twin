@@ -5,22 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2848289a-7714-45aa-82cd-182d67304792" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/models/classification/training_script/train_fault_classifier_v2.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/repositories/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/tests/development_phase_1/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/routes/main_functions.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/routes/main_functions.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/schemas/validation.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/schemas/validation.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/database/repository.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/repositories/repository.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/models/classification/classifier_models/electric_fault_classifier.joblib" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/models/classification/classifier_models/vibration_fault_classifier.joblib" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/models/classification/classify_run.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/classification/classify_run.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/models/classification/training_script/train_fault_classifier.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/classification/training_script/train_fault_classifier_old.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/processing/healthy_feature_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/processing/healthy_feature_pipeline.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/processing/healthy_setpoint_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/processing/healthy_setpoint_pipeline.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/processing/raw_data_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/processing/raw_data_pipeline.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/repositories/database_access.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/repositories/database_access.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/services/replay_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/replay_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/services/validation_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/validation_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/tests/test_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/tests/development_phase_1/test_api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/tests/test_replay.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/tests/development_phase_1/test_replay.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/tests/test_validation.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/tests/development_phase_1/test_validation.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tree.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tree.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,61 +43,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="3.0394756140986735E-14" />
-      <entry key="MS500" value="0.003448157874334716" />
-      <entry key="S2" value="0.5480745990820979" />
-      <entry key="S5" value="2.5305405503908593" />
-      <entry key="S10" value="4.992030967793851" />
-      <entry key="S30" value="8.39960013562367" />
-      <entry key="S60" value="9.794229720017988" />
-      <entry key="M2" value="10.730610515038764" />
-      <entry key="M5" value="11.480114575807256" />
-      <entry key="M10" value="13.217591928254368" />
-      <entry key="M15" value="16.83997770127546" />
-      <entry key="M30" value="29.170302523464624" />
-      <entry key="H1" value="50.56081815308555" />
-      <entry key="H2" value="97.46789038866463" />
-      <entry key="H4" value="174.9364560964197" />
-      <entry key="D1" value="336.3415722183373" />
-      <entry key="W1" value="381.71398183709897" />
+      <entry key="MS100" value="1.0438572346203734" />
+      <entry key="MS500" value="2.7558643625619723" />
+      <entry key="S2" value="4.8274337876907865" />
+      <entry key="S5" value="5.491037277219015" />
+      <entry key="S10" value="5.738328749846865" />
+      <entry key="S30" value="5.911125454603067" />
+      <entry key="S60" value="5.955352968540684" />
+      <entry key="M2" value="5.977623785260488" />
+      <entry key="M5" value="5.991037118180906" />
+      <entry key="M10" value="6.000202919817185" />
+      <entry key="M15" value="6.131476757077632" />
+      <entry key="M30" value="10.434469477053952" />
+      <entry key="H1" value="33.700011283592225" />
+      <entry key="H2" value="77.4509233750985" />
+      <entry key="H4" value="131.48713469735907" />
+      <entry key="D1" value="399.8633388103933" />
+      <entry key="W1" value="570.0873237039159" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000000002" />
-      <entry key="MS500" value="1.0007598488052298" />
-      <entry key="S2" value="1.166028175808842" />
-      <entry key="S5" value="1.487610128960909" />
-      <entry key="S10" value="1.6982908627219098" />
-      <entry key="S30" value="1.8871807700271064" />
-      <entry key="S60" value="1.9419027391546901" />
-      <entry key="M2" value="1.9705168092623795" />
-      <entry key="M5" value="1.9930418620567336" />
-      <entry key="M10" value="2.203221142562078" />
-      <entry key="M15" value="2.7277524842897463" />
-      <entry key="M30" value="4.585493694516995" />
-      <entry key="H1" value="7.422867049326099" />
-      <entry key="H2" value="12.619094659788129" />
-      <entry key="H4" value="21.02521014711191" />
-      <entry key="D1" value="38.94531356830949" />
-      <entry key="W1" value="44.062484761143565" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="3.870103443067265E-114" />
+      <entry key="S60" value="4.3795229897368706E-57" />
+      <entry key="M2" value="1.5049077088833162E-28" />
+      <entry key="M5" value="2.2260706582592394E-11" />
+      <entry key="M10" value="1.278637941522497E-5" />
+      <entry key="M15" value="0.0010816180173320886" />
+      <entry key="M30" value="0.09247780794582917" />
+      <entry key="H1" value="0.8588950360800376" />
+      <entry key="H2" value="2.6613035786194743" />
+      <entry key="H4" value="5.799204704250067" />
+      <entry key="D1" value="32.38680939396228" />
+      <entry key="W1" value="50.84600333714055" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.008200911590820837" />
-      <entry key="MS500" value="0.38556315113409995" />
-      <entry key="S2" value="1.4152058863749784" />
-      <entry key="S5" value="3.735584691195315" />
-      <entry key="S10" value="6.4372934959949415" />
-      <entry key="S30" value="10.14887133606358" />
-      <entry key="S60" value="11.657201370772464" />
-      <entry key="M2" value="12.658824447465495" />
-      <entry key="M5" value="13.455458484517358" />
-      <entry key="M10" value="15.410953895030344" />
-      <entry key="M15" value="19.55964615456476" />
-      <entry key="M30" value="33.74911253298051" />
-      <entry key="H1" value="57.97821108818421" />
-      <entry key="H2" value="110.08201036935633" />
-      <entry key="H4" value="195.95721483362323" />
-      <entry key="D1" value="375.28541393071123" />
-      <entry key="W1" value="425.7762259889547" />
+      <entry key="MS100" value="0.0654266120361916" />
+      <entry key="MS500" value="2.2072259875351805" />
+      <entry key="S2" value="4.64463601442998" />
+      <entry key="S5" value="5.41319867327426" />
+      <entry key="S10" value="5.6985731462362095" />
+      <entry key="S30" value="5.897682852532731" />
+      <entry key="S60" value="5.94860751272198" />
+      <entry key="M2" value="5.974244994894958" />
+      <entry key="M5" value="5.989684143987078" />
+      <entry key="M10" value="5.9995386678962" />
+      <entry key="M15" value="6.1321003388780255" />
+      <entry key="M30" value="10.526578205142949" />
+      <entry key="H1" value="34.5582703991808" />
+      <entry key="H2" value="80.11142847635446" />
+      <entry key="H4" value="137.2854580916842" />
+      <entry key="D1" value="432.2490719539231" />
+      <entry key="W1" value="620.933075166995" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -179,11 +171,11 @@
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\classification" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\tests\development_phase_1" />
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\repositories" />
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\classification\classifier_models" />
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\classification" />
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\validation\ml" />
-      <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\validation" />
     </key>
   </component>
   <component name="RunManager" selected="Python.train_fault_classifier_v2">
@@ -423,7 +415,10 @@
       <workItem from="1796155066675" duration="2000" />
       <workItem from="1796155196228" duration="3963000" />
       <workItem from="1796159532880" duration="14000" />
-      <workItem from="1796217088823" duration="1270000" />
+      <workItem from="1796217088823" duration="2167000" />
+      <workItem from="1796513860242" duration="1292000" />
+      <workItem from="1796515195449" duration="12893000" />
+      <workItem from="1796578672365" duration="1446000" />
     </task>
     <servers />
   </component>

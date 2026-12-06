@@ -7,13 +7,18 @@ from app.repositories.database_access import get_observed_data
 def validate_run_func(run_id:str,excluded_condition :str|None = None, replay_mode:bool = False):
 
     print("Run being validated: ", run_id)
-    # Getting relevant speed setpoint
+    # Expected identifier format: device_speed_condition_severity, where the
+    # condition may itself contain underscores (e.g. new_motor_healthy_1_0).
+    if not isinstance(run_id, str):
+        raise InvalidRunIdError("Run ID must be a string!")
+    parts = run_id.split("_")
+    if len(parts) < 4 or any(not part for part in parts):
+        raise InvalidRunIdError("Run ID is incorrect!")
     try:
-        speed_sp = int(run_id.split("_")[1])
+        speed_sp = int(parts[1])
+        int(parts[-1])  # severity suffix must be numeric
     except ValueError as e:
-        raise InvalidRunIdError ("Run ID is incorrect!") from e
-    except IndexError as i:
-        raise InvalidRunIdError ("Run ID is incorrect!") from i
+        raise InvalidRunIdError("Run ID is incorrect!") from e
 
     # Getting observed dataframe
     observed_electric, observed_vibration = get_observed_data(run_id,speed_sp)
