@@ -1,25 +1,26 @@
+from app.core.config import Config
 from app.processing.raw_data_pipeline import pipeline
 
-# Description:
-# Stage 1 Pipeline. Its task is to fetch raw CSV files, process them and save in the database.
-# Raw data ingestion and feature extraction
+# 1 RAW DATA PROCESSING SCRIPT - run it to populate electric_measurements and vibration_measurements
+# Find each speed folder, then process its condition folders.
+# This includes both Electric and Vibration data.
 
-
-# 1. Parse, 2.Validate, 3.Load, 4.Extract features, 5. Load the processed data into the database.
-
-# Select target folders
-target_folders = ["impeller 1","impeller 2", "impeller 3","loose foot motor",
-                  "loose foot pump","new motor","soft foot 1","soft foot 2",
-                  "stator short 1","stator short 2","bearing bpfi 1","bearing bpfi 2",
-                  "bearing bpfi 3","bearing bpfo 1","bearing bpfo 2","bearing bpfo 3",
-                  "bearing bsf","bearing contaminated","bearing pump 1", "bearing pump 2",
-                  "bearing pump 3","broken rotor bar","healthy 1","healthy 2","healthy 3"]
-
-
-target_folder = ["bearing bpfi 3"]
-
-# Select target directory
-file_path = "Vibration/Motor-2/50/"
-
-# Run the pipeline
-# pipeline(file_path,target_folder)
+for measurement_type in Config.DATASET_ROOT.iterdir():
+    if not measurement_type.is_dir():
+        continue
+    for device in measurement_type.iterdir():
+        if not device.is_dir() or device.name.lower() != "motor-2":
+            continue
+        for speed in device.iterdir():
+            if not speed.is_dir():
+                continue
+            conditions = []
+            for condition in speed.iterdir():
+                if (condition.is_dir()
+                        and condition.name.lower() != "healthy noise"
+                        and list(condition.glob("*.csv"))):
+                    conditions.append(condition.name)
+            if conditions:
+                folder_path = speed.relative_to(Config.DATASET_ROOT).as_posix() + "/"
+                print(f"Processing {folder_path}")
+                pipeline(folder_path, conditions)

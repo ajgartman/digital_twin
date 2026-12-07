@@ -4,6 +4,35 @@ Python backend for processing experimental centrifugal pump measurements, compar
 
 This checkout is the backend only. It does not contain an Ignition Perspective project or a live sensor acquisition driver.
 
+## How to Run the Backend
+
+### Requirements
+
+- Python 3.x
+- PostgreSQL
+- The experimental dataset
+
+### Setup
+
+1. Clone the repository and open it in your IDE.
+2. Create a virtual environment and install dependencies from `requirements.txt`.
+3. In `app/core/config.py`, set `PG_DATABASE_URL` and `DATASET_ROOT`.
+4. Create the PostgreSQL database.
+5. Run `alembic upgrade head` from the repository root.
+
+### Populate the database
+
+Run these scripts from the IDE, in order:
+
+1. `app/scripts/0_seed_process_measurements.py` — imports process metadata from the overview CSV included in the project. Set this script's IDE working directory to `app/scripts`.
+2. `app/scripts/1_process_raw_data.py` — processes Electric and Vibration CSVs for Motor-2, excluding `healthy noise`.
+3. `app/scripts/2_process_healthy_data.py` — creates healthy feature summaries.
+4. `app/scripts/3_create_healthy_baseline.py` — creates setpoint baselines.
+
+### Start the backend
+
+Run `app/main.py` from the IDE. The API is available at `http://127.0.0.1:8000`; interactive documentation is at `http://127.0.0.1:8000/docs`.
+
 ## What it does
 
 - Loads electrical and vibration CSV recordings from a local dataset tree.
@@ -49,13 +78,13 @@ python -m pip install -r requirements.txt
 
 Database and dataset settings are currently defined as class attributes in `app/core/config.py` (`Config.PG_DATABASE_URL` and `Config.DATASET_ROOT`). They are not currently read from environment variables or a `.env` file. Edit these values for your local PostgreSQL database and dataset before running database-backed features. Keep local credentials out of version control; `app/core/*.py` is ignored by this repository's `.gitignore`.
 
-The data loader expects paths relative to `DATASET_ROOT`. The metadata parser expects path components in this order:
+The data loader expects paths relative to `DATASET_ROOT`. Script 1 currently selects Motor-2, skips folders named `healthy noise`, and processes other condition folders it finds for both sensor types. The metadata parser expects path components in this order:
 
 ```text
 <measurement type>/<device>/<speed>/<condition>/<CSV file>
 ```
 
-For example, the processing script uses a path rooted at `Vibration/Motor-2/50/`. Run IDs are derived from the device, speed, condition, and severity encoded in that path. Confirm the dataset layout and run IDs match the project data before ingesting.
+Run IDs are derived from the device, speed, condition, and severity encoded in that path. The folder names need to match the process metadata run IDs for ingestion to find their process records.
 
 ## Database setup
 

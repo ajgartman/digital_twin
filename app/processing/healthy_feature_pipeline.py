@@ -104,7 +104,7 @@ def healthy_feature_pipeline(measurement_ids:list[str]):
     for measurement_type in measurement_types:
         for measurement_run_id in measurement_ids:
             if not process_validation(measurement_type,measurement_run_id):
-                print("Healthy baseline for this ID already exists!")
+                print("Healthy feature data for this ID already exists!")
                 continue
             else:
                 print("Validation successful!")
