@@ -6,11 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="2848289a-7714-45aa-82cd-182d67304792" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/processing/healthy_feature_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/processing/healthy_feature_pipeline.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/1_process_raw_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/scripts/1_process_raw_data.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/2_process_healthy_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/scripts/2_process_healthy_data.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/scripts/3_create_healthy_baseline.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/scripts/3_create_healthy_baseline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/classification/classify_run.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/classification/classify_run.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,61 +37,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0916686775583144" />
-      <entry key="MS500" value="1.807354722117692" />
-      <entry key="S2" value="2.8694550546733018" />
-      <entry key="S5" value="3.4393497565725006" />
-      <entry key="S10" value="3.6972739080025563" />
-      <entry key="S30" value="4.801456514090854" />
-      <entry key="S60" value="10.22361341464058" />
-      <entry key="M2" value="20.876492623541203" />
-      <entry key="M5" value="36.525480169213004" />
-      <entry key="M10" value="48.1315983859767" />
-      <entry key="M15" value="54.3367480639242" />
-      <entry key="M30" value="65.30990678298849" />
-      <entry key="H1" value="89.63724108495822" />
-      <entry key="H2" value="134.21460320210878" />
-      <entry key="H4" value="190.60101075572805" />
-      <entry key="D1" value="463.70542131395416" />
-      <entry key="W1" value="637.2504648016968" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000001210410716" />
+      <entry key="S2" value="1.0186523352512586" />
+      <entry key="S5" value="1.2036221579533746" />
+      <entry key="S10" value="1.4667545946018674" />
+      <entry key="S30" value="2.0662734416085344" />
+      <entry key="S60" value="3.4933567529953606" />
+      <entry key="M2" value="9.790075079356534" />
+      <entry key="M5" value="28.659753465782636" />
+      <entry key="M10" value="46.19131541641604" />
+      <entry key="M15" value="55.77939543687418" />
+      <entry key="M30" value="71.21052586972421" />
+      <entry key="H1" value="97.82197530924113" />
+      <entry key="H2" value="143.68434023733923" />
+      <entry key="H4" value="201.12944059191875" />
+      <entry key="D1" value="475.7269932571443" />
+      <entry key="W1" value="650.0592868638719" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.6386138722836627E-126" />
-      <entry key="S60" value="2.849730807293749E-63" />
-      <entry key="M2" value="1.2139432380848372E-31" />
-      <entry key="M5" value="1.2888855378803516E-12" />
-      <entry key="M10" value="3.0767009807835913E-6" />
-      <entry key="M15" value="4.1843921771125245E-4" />
-      <entry key="M30" value="0.057519719711365325" />
-      <entry key="H1" value="0.6773758514032111" />
-      <entry key="H2" value="2.363410858420992" />
-      <entry key="H4" value="5.465008519529806" />
-      <entry key="D1" value="32.06800180582515" />
-      <entry key="W1" value="50.774197658989195" />
+      <entry key="MS500" value="2.8961754423488557E-137" />
+      <entry key="S2" value="7.340957385223118E-35" />
+      <entry key="S5" value="2.3393357247113872E-14" />
+      <entry key="S10" value="1.8363828918317165E-7" />
+      <entry key="S30" value="0.008561853700493787" />
+      <entry key="S60" value="0.12991171474035104" />
+      <entry key="M2" value="0.5087933002238682" />
+      <entry key="M5" value="1.1562252407488343" />
+      <entry key="M10" value="1.5205644421984672" />
+      <entry key="M15" value="1.6663328379092046" />
+      <entry key="M30" value="1.8774387868517834" />
+      <entry key="H1" value="2.555246710888617" />
+      <entry key="H2" value="4.260292992628879" />
+      <entry key="H4" value="7.374881721072558" />
+      <entry key="D1" value="33.99792897883096" />
+      <entry key="W1" value="52.75865114737222" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9307919389156816" />
-      <entry key="MS500" value="1.749681213669201" />
-      <entry key="S2" value="2.8442804398186015" />
-      <entry key="S5" value="3.4267149548384834" />
-      <entry key="S10" value="3.690360321113692" />
-      <entry key="S30" value="4.798670378247045" />
-      <entry key="S60" value="10.221231492595777" />
-      <entry key="M2" value="20.874331086248056" />
-      <entry key="M5" value="36.52394869593326" />
-      <entry key="M10" value="48.13047067385753" />
-      <entry key="M15" value="54.336253816633494" />
-      <entry key="M30" value="65.36676675215472" />
-      <entry key="H1" value="90.31388011654485" />
-      <entry key="H2" value="136.57718153166397" />
-      <entry key="H4" value="196.06512549007255" />
-      <entry key="D1" value="495.77234669527274" />
-      <entry key="W1" value="688.0244093983549" />
+      <entry key="MS100" value="0.9201876506248751" />
+      <entry key="MS500" value="0.9835021906205" />
+      <entry key="S2" value="1.0143283634461657" />
+      <entry key="S5" value="1.2011994621435047" />
+      <entry key="S10" value="1.4650571413146558" />
+      <entry key="S30" value="2.073050178797791" />
+      <entry key="S60" value="3.615356571629526" />
+      <entry key="M2" value="10.283404897743825" />
+      <entry key="M5" value="29.80139713830655" />
+      <entry key="M10" value="47.70196563111027" />
+      <entry key="M15" value="57.43834057526294" />
+      <entry key="M30" value="73.0837238013337" />
+      <entry key="H1" value="100.37461233771143" />
+      <entry key="H2" value="147.94284435804497" />
+      <entry key="H4" value="208.5029454556257" />
+      <entry key="D1" value="509.7237648834079" />
+      <entry key="W1" value="702.8176731249805" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -109,60 +105,60 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python tests.Python tests for app.tests.test_api.test_validation_returns_summaries.executor": "Run",
-    "Python tests.Python tests for app.tests.test_validation.test_invalid_run_id_raises_custom_error.executor": "Run",
-    "Python tests.Python tests for app.tests.test_validation.test_invalid_run_id_raises_value_error.executor": "Run",
-    "Python tests.Python tests in test_replay.py.executor": "Run",
-    "Python tests.Python tests in test_validation.py.executor": "Run",
-    "Python.0_seed_process_measurements.executor": "Run",
-    "Python.1_process_raw_data.executor": "Run",
-    "Python.2_process_healthy_data.executor": "Run",
-    "Python.3_create_healthy_baseline.executor": "Run",
-    "Python.classify_run.executor": "Run",
-    "Python.connection.executor": "Run",
-    "Python.database_access.executor": "Run",
-    "Python.drafts.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.main_functions.executor": "Run",
-    "Python.prepare_dataset.executor": "Run",
-    "Python.process_performance_model.executor": "Run",
-    "Python.query_test (1).executor": "Run",
-    "Python.replay_service.executor": "Run",
-    "Python.run_validation.executor": "Run",
-    "Python.run_validation_v2.executor": "Run",
-    "Python.train_classifiers.executor": "Run",
-    "Python.train_fault_classifier_v2.executor": "Run",
-    "Python.validation.executor": "Run",
-    "Python.validation_1 (1).executor": "Run",
-    "Python.validation_2.executor": "Run",
-    "Python.validation_service.executor": "Run",
-    "Python.validation_test.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "current_page": "1",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/Andrzej Gartman/OneDrive/Desktop/final_year_project/python_code/python_backend/app/models/classification/training_script",
-    "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.jshint": "",
-    "nodejs_package_manager_path": "npm",
-    "notes": "Git push to both repos:\n- Git push all main\n\nWhen using pytest, make sure you have __init__ functions in the directories set. It helps pytest identify the the target folder.",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "editor.preferences.completion.inline",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python tests.Python tests for app.tests.test_api.test_validation_returns_summaries.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for app.tests.test_validation.test_invalid_run_id_raises_custom_error.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for app.tests.test_validation.test_invalid_run_id_raises_value_error.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests in test_replay.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests in test_validation.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python.0_seed_process_measurements.executor&quot;: &quot;Run&quot;,
+    &quot;Python.1_process_raw_data.executor&quot;: &quot;Run&quot;,
+    &quot;Python.2_process_healthy_data.executor&quot;: &quot;Run&quot;,
+    &quot;Python.3_create_healthy_baseline.executor&quot;: &quot;Run&quot;,
+    &quot;Python.classify_run.executor&quot;: &quot;Run&quot;,
+    &quot;Python.connection.executor&quot;: &quot;Run&quot;,
+    &quot;Python.database_access.executor&quot;: &quot;Run&quot;,
+    &quot;Python.drafts.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main_functions.executor&quot;: &quot;Run&quot;,
+    &quot;Python.prepare_dataset.executor&quot;: &quot;Run&quot;,
+    &quot;Python.process_performance_model.executor&quot;: &quot;Run&quot;,
+    &quot;Python.query_test (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.replay_service.executor&quot;: &quot;Run&quot;,
+    &quot;Python.run_validation.executor&quot;: &quot;Run&quot;,
+    &quot;Python.run_validation_v2.executor&quot;: &quot;Run&quot;,
+    &quot;Python.train_classifiers.executor&quot;: &quot;Run&quot;,
+    &quot;Python.train_fault_classifier_v2.executor&quot;: &quot;Run&quot;,
+    &quot;Python.validation.executor&quot;: &quot;Run&quot;,
+    &quot;Python.validation_1 (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.validation_2.executor&quot;: &quot;Run&quot;,
+    &quot;Python.validation_service.executor&quot;: &quot;Run&quot;,
+    &quot;Python.validation_test.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;ai.playground.ignore.import.keys.banner.in.settings&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;current_page&quot;: &quot;1&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Andrzej Gartman/OneDrive/Desktop/final_year_project/python_code/python_backend/app/models/classification/training_script&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;notes&quot;: &quot;Git push to both repos:\n- Git push all main\n\nWhen using pytest, make sure you have __init__ functions in the directories set. It helps pytest identify the the target folder.&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.completion.inline&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "page_titles": [
-      "Notes"
+  &quot;keyToStringList&quot;: {
+    &quot;page_titles&quot;: [
+      &quot;Notes&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="PyDebuggerOptionsProvider">
     <option name="myDebuggerBackend" value="PYDEVD" />
   </component>
@@ -180,32 +176,7 @@
       <recent name="C:\Users\Andrzej Gartman\OneDrive\Desktop\final_year_project\python_code\python_backend\app\models\validation\ml" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.3_create_healthy_baseline">
-    <configuration name="0_seed_process_measurements" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="python_backend" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/scripts" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/scripts/0_seed_process_measurements.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
+  <component name="RunManager" selected="Python.main">
     <configuration name="1_process_raw_data" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="python_backend" />
       <option name="ENV_FILES" value="" />
@@ -281,7 +252,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="train_fault_classifier_v2" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="classify_run" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="python_backend" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -290,14 +261,39 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/models/classification/training_script" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/models/classification" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="DEBUG_JUST_MY_CODE" value="false" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/models/classification/training_script/train_fault_classifier_v2.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/models/classification/classify_run.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="python_backend" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/main.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -308,11 +304,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.main" />
+        <item itemvalue="Python.classify_run" />
         <item itemvalue="Python.3_create_healthy_baseline" />
         <item itemvalue="Python.2_process_healthy_data" />
         <item itemvalue="Python.1_process_raw_data" />
-        <item itemvalue="Python.0_seed_process_measurements" />
-        <item itemvalue="Python.train_fault_classifier_v2" />
       </list>
     </recent_temporary>
   </component>
@@ -398,6 +394,7 @@
       <workItem from="1796578672365" duration="1539000" />
       <workItem from="1796586127530" duration="2000" />
       <workItem from="1796588924936" duration="8490000" />
+      <workItem from="1796684493432" duration="3019000" />
     </task>
     <servers />
   </component>
@@ -426,7 +423,7 @@
     <SUITE FILE_PATH="coverage/python_backend$train_fault_classifier_v2.coverage" NAME="train_fault_classifier_v2 Coverage Results" MODIFIED="1796157923015" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/classification/training_script" />
     <SUITE FILE_PATH="coverage/python_backend$3_create_healthy_baseline.coverage" NAME="3_create_healthy_baseline Coverage Results" MODIFIED="1796595425645" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/scripts" />
     <SUITE FILE_PATH="coverage/python_backend$prepare_dataset.coverage" NAME="prepare_dataset Coverage Results" MODIFIED="1792064313228" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/ml" />
-    <SUITE FILE_PATH="coverage/python_backend$classify_run.coverage" NAME="classify_run Coverage Results" MODIFIED="1793894878384" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/classification" />
+    <SUITE FILE_PATH="coverage/python_backend$classify_run.coverage" NAME="classify_run Coverage Results" MODIFIED="1796686411013" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/classification" />
     <SUITE FILE_PATH="coverage/python_backend$1_process_raw_data.coverage" NAME="1_process_raw_data Coverage Results" MODIFIED="1796595174025" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/scripts" />
     <SUITE FILE_PATH="coverage/python_backend$.coverage" NAME=" Coverage Results" MODIFIED="1793271579442" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/python_backend$process_performance_model.coverage" NAME="process_performance_model Coverage Results" MODIFIED="1793778013909" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/performance" />
@@ -436,7 +433,7 @@
     <SUITE FILE_PATH="coverage/python_backend$validation.coverage" NAME="validation Coverage Results" MODIFIED="1791814477037" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/validation" />
     <SUITE FILE_PATH="coverage/python_backend$query_test__1_.coverage" NAME="query_test (1) Coverage Results" MODIFIED="1792063082640" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/code_tests" />
     <SUITE FILE_PATH="coverage/python_backend$0_seed_process_measurements.coverage" NAME="0_seed_process_measurements Coverage Results" MODIFIED="1796594329292" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/scripts" />
-    <SUITE FILE_PATH="coverage/python_backend$main.coverage" NAME="main Coverage Results" MODIFIED="1796156197652" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/python_backend$main.coverage" NAME="main Coverage Results" MODIFIED="1796686556750" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
     <SUITE FILE_PATH="coverage/python_backend$run_validation.coverage" NAME="run_validation Coverage Results" MODIFIED="1792564753462" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/models/validation" />
     <SUITE FILE_PATH="coverage/python_backend$database_access.coverage" NAME="database_access Coverage Results" MODIFIED="1793616533088" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/repositories" />
     <SUITE FILE_PATH="coverage/python_backend$train_classifiers.coverage" NAME="train_classifiers Coverage Results" MODIFIED="1792064761951" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/ml" />

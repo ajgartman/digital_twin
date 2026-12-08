@@ -124,7 +124,8 @@ def classify_run(run_id: str, speed_sp: int) -> dict[str, Any]:
         for sensor, model_class in SENSOR_MODELS.items():
             model_path = (
                 Path(__file__).parent
-                / "classifier_models"
+                / "training_script"
+                / "models"
                 / f"{sensor}_speed_{speed_sp}_fault_classifier.joblib"
             )
             if not model_path.exists():
@@ -175,4 +176,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    trial_run = classify_run("M2_50_healthy_1_0",50)
+    print(trial_run)
     raise SystemExit(main())
